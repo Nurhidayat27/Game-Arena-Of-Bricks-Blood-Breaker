@@ -23,10 +23,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'expo-status-bar';
 // Import React dan hooks untuk state management dan side effects
 import React, { useEffect, useState } from 'react';
+import { StyleSheet } from 'react-native';
 // Import komponen React Native untuk UI
 import {
   ScrollView, // Komponen untuk scrollable content
-  StyleSheet, // Untuk membuat style sheet
   Text, // Komponen untuk menampilkan teks
   TouchableOpacity, // Komponen button yang bisa ditekan
   View, // Komponen container/view
@@ -80,19 +80,19 @@ const DIFFICULTY_CONFIGS: Record<DifficultyLevel, { label: string; speed: number
   // Tingkat kesulitan mudah: kecepatan bola 4 (paling lambat)
   easy: {
     label: 'Mudah',                                    // Label yang ditampilkan
-    speed: 4,                                         // Kecepatan bola: 4 (lambat)
+    speed: 10,                                         // Kecepatan bola: 10 (lambat)
     description: 'Bola bergerak lebih lambat, cocok untuk pemula', // Deskripsi untuk user
   },
   // Tingkat kesulitan sedang: kecepatan bola 6 (standar/default)
   medium: {
     label: 'Sedang',                                  // Label yang ditampilkan
-    speed: 6,                                         // Kecepatan bola: 6 (standar)
+    speed: 20,                                         // Kecepatan bola: 20 (standar)
     description: 'Kecepatan bola standar, cocok untuk pemain biasa', // Deskripsi untuk user
   },
   // Tingkat kesulitan sulit: kecepatan bola 8 (paling cepat)
   hard: {
     label: 'Sulit',                                   // Label yang ditampilkan
-    speed: 8,                                         // Kecepatan bola: 8 (cepat)
+    speed: 30,                                         // Kecepatan bola: 30 (cepat)
     description: 'Bola bergerak cepat, cocok untuk pemain berpengalaman', // Deskripsi untuk user
   },
 };
@@ -399,240 +399,179 @@ export default function SettingsScreen() {
  * - Teks utama: #fff (putih)
  * - Teks sekunder: #ccc, #999, #666 (abu-abu dengan berbagai tingkat)
  */
+
 const styles = StyleSheet.create({
-  // ============================================
-  // STYLE UNTUK CONTAINER UTAMA
-  // ============================================
-  /**
-   * Style untuk container utama halaman
-   */
+  // 🔥 Background utama hitam pekat
   container: {
-    flex: 1,                      // Mengisi seluruh ruang yang tersedia
-    backgroundColor: '#1a1a2e',  // Background warna biru tua gelap (sama dengan halaman lain)
+    flex: 1,
+    backgroundColor: '#0A0A0A',
   },
-  
-  // ============================================
-  // STYLE UNTUK HEADER
-  // ============================================
-  /**
-   * Style untuk header halaman
-   */
+
+  // --- HEADER ---
   header: {
-    paddingHorizontal: 20,        // Padding horizontal 20px
-    paddingVertical: 15,          // Padding vertikal 15px
-    borderBottomWidth: 1,         // Ketebalan border bawah 1px
-    borderBottomColor: '#333',     // Warna border abu-abu gelap
+    paddingHorizontal: 24,
+    paddingVertical: 18,
+    borderBottomWidth: 1,
+    borderBottomColor: '#2A0000',
+    backgroundColor: '#110000',
   },
-  
-  /**
-   * Style untuk judul header
-   */
+
   title: {
-    fontSize: 24,                 // Ukuran font 24px (cukup besar untuk header)
-    fontWeight: 'bold',           // Teks tebal untuk emphasis
-    color: '#fff',                // Warna putih untuk kontras dengan background gelap
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#FF4F4F', // Merah lava terang
+    textShadowColor: 'rgba(255, 40, 40, 0.7)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 6,
   },
-  
-  // ============================================
-  // STYLE UNTUK LOADING STATE
-  // ============================================
-  /**
-   * Style untuk container loading (tengah layar)
-   */
+
+  // --- LOADING ---
   centerContainer: {
-    flex: 1,                      // Mengisi seluruh ruang yang tersedia
-    justifyContent: 'center',     // Tengahkan konten secara vertikal
-    alignItems: 'center',         // Tengahkan konten secara horizontal
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  
-  /**
-   * Style untuk teks loading
-   */
+
   loadingText: {
-    color: '#fff',                // Warna putih
-    fontSize: 16,                 // Ukuran font 16px
+    color: '#BB6666',
+    fontSize: 16,
   },
-  
-  // ============================================
-  // STYLE UNTUK SCROLLVIEW
-  // ============================================
-  /**
-   * Style untuk ScrollView container
-   */
+
+  // --- SCROLL CONTENT ---
   scrollView: {
-    flex: 1,                      // Mengisi ruang yang tersedia setelah header
+    flex: 1,
   },
-  
-  /**
-   * Style untuk konten di dalam ScrollView
-   */
+
   scrollContent: {
-    padding: 20,                   // Padding 20px di semua sisi untuk spacing
+    padding: 24,
+    paddingBottom: 60,
   },
-  
-  // ============================================
-  // STYLE UNTUK SECTION
-  // ============================================
-  /**
-   * Style untuk setiap section dalam halaman
-   */
+
+  // --- SECTION GENERAL ---
   section: {
-    marginBottom: 30,             // Jarak bawah 30px untuk spacing antar section
+    marginBottom: 35,
   },
-  
-  /**
-   * Style untuk judul section
-   */
+
   sectionTitle: {
-    fontSize: 20,                 // Ukuran font 20px
-    fontWeight: 'bold',           // Teks tebal
-    color: '#fff',                // Warna putih
-    marginBottom: 10,             // Jarak bawah 10px
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#FF6B6B', // Aksen merah
+    marginBottom: 10,
+    textShadowColor: 'rgba(255, 50, 50, 0.25)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
   },
-  
-  /**
-   * Style untuk deskripsi section
-   */
+
   sectionDescription: {
-    fontSize: 14,                 // Ukuran font 14px (ukuran standar untuk paragraf)
-    color: '#999',                // Warna abu-abu terang
-    marginBottom: 20,             // Jarak bawah 20px
-    lineHeight: 20,               // Tinggi baris 20px untuk spacing yang nyaman
+    fontSize: 15,
+    color: '#AA7A7A',
+    marginBottom: 15,
+    lineHeight: 22,
   },
-  
-  // ============================================
-  // STYLE UNTUK CARD TINGKAT KESULITAN
-  // ============================================
-  /**
-   * Style dasar untuk card tingkat kesulitan
-   */
+
+  // --- CARD KESULITAN ---
   difficultyCard: {
-    backgroundColor: '#2a2a3e',   // Background biru tua lebih terang dari background utama
-    borderRadius: 12,             // Border radius 12px untuk sudut melengkung
-    padding: 20,                  // Padding 20px di semua sisi
-    marginBottom: 15,             // Jarak bawah 15px antar card
-    borderWidth: 2,               // Ketebalan border 2px
-    borderColor: 'transparent',   // Border transparan (tidak terlihat) saat tidak dipilih
+    backgroundColor: '#1A0000', // merah gelap hitam
+    borderRadius: 14,
+    padding: 18,
+    marginBottom: 15,
+    borderWidth: 1,
+    borderColor: '#320000',
+    shadowColor: '#FF0000',
+    shadowOpacity: 0.12,
+    shadowRadius: 6,
+    elevation: 3,
   },
-  
-  /**
-   * Style tambahan untuk card yang dipilih
-   * Style ini digabungkan dengan difficultyCard saat card dipilih
-   */
+
+  // 🌋 CARD dipilih (lava glow)
   difficultyCardSelected: {
-    backgroundColor: '#3a3a4e',   // Background lebih terang untuk menunjukkan dipilih
-    borderColor: '#4ecdc4',       // Border warna cyan untuk highlight
+    borderColor: '#ffbd09ff',
+    shadowColor: '#ffbd09ff',
+    shadowOpacity: 0.7,
+    shadowRadius: 10,
+    elevation: 6,
+    backgroundColor: '#260000',
   },
-  
-  /**
-   * Style untuk header card (label dan checkmark)
-   */
+
   difficultyHeader: {
-    flexDirection: 'row',         // Layout horizontal
-    justifyContent: 'space-between', // Space between untuk memisahkan label dan checkmark
-    alignItems: 'center',         // Align items di tengah secara vertikal
-    marginBottom: 10,             // Jarak bawah 10px
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
   },
-  
-  /**
-   * Style untuk container informasi kesulitan (label dan speed)
-   */
+
   difficultyInfo: {
-    flex: 1,                      // Mengisi ruang yang tersedia
+    flex: 1,
   },
-  
-  /**
-   * Style untuk label tingkat kesulitan (Mudah, Sedang, Sulit)
-   */
+
   difficultyLabel: {
-    fontSize: 18,                 // Ukuran font 18px (cukup besar untuk label)
-    fontWeight: 'bold',           // Teks tebal
-    color: '#fff',                // Warna putih
-    marginBottom: 5,              // Jarak bawah 5px
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#FFD0D0',
+    marginBottom: 5,
   },
-  
-  /**
-   * Style tambahan untuk label yang dipilih
-   */
+
   difficultyLabelSelected: {
-    color: '#4ecdc4',             // Warna cyan untuk menunjukkan dipilih
+    color: '#FF6B6B',
   },
-  
-  /**
-   * Style untuk teks kecepatan bola
-   */
+
   difficultySpeed: {
-    fontSize: 14,                 // Ukuran font 14px
-    color: '#999',                // Warna abu-abu terang
+    fontSize: 14,
+    color: '#B06666',
   },
-  
-  /**
-   * Style untuk checkmark (tanda centang)
-   */
+
+  // ✓ CHECKMARK LAVA
   checkmark: {
-    width: 30,                    // Lebar 30px
-    height: 30,                   // Tinggi 30px
-    borderRadius: 15,             // Border radius setengah ukuran untuk membuat lingkaran
-    backgroundColor: '#4ecdc4',   // Background warna cyan
-    justifyContent: 'center',     // Tengahkan konten secara vertikal
-    alignItems: 'center',          // Tengahkan konten secara horizontal
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#ffbd09ff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#FF3B3B',
+    shadowOpacity: 0.8,
+    shadowRadius: 8,
   },
-  
-  /**
-   * Style untuk teks checkmark (simbol ✓)
-   */
+
   checkmarkText: {
-    color: '#fff',                // Warna putih untuk kontras dengan background cyan
-    fontSize: 18,                 // Ukuran font 18px
-    fontWeight: 'bold',           // Teks tebal
+    fontSize: 18,
+    fontWeight: '900',
+    color: '#1A0000',
   },
-  
-  /**
-   * Style untuk deskripsi tingkat kesulitan
-   */
+
   difficultyDescription: {
-    fontSize: 14,                 // Ukuran font 14px
-    color: '#999',               // Warna abu-abu terang
-    lineHeight: 20,              // Tinggi baris 20px untuk spacing yang nyaman
+    fontSize: 14,
+    color: '#B48A8A',
   },
-  
-  /**
-   * Style tambahan untuk deskripsi yang dipilih
-   */
+
   difficultyDescriptionSelected: {
-    color: '#ccc',                // Warna abu-abu lebih terang untuk menunjukkan dipilih
+    color: '#FFD0D0',
   },
-  
-  // ============================================
-  // STYLE UNTUK SECTION INFORMASI
-  // ============================================
-  /**
-   * Style untuk section informasi
-   */
+
+  // --- INFO BOX ---
   infoSection: {
-    backgroundColor: '#2a2a3e',   // Background biru tua lebih terang
-    borderRadius: 12,             // Border radius 12px untuk sudut melengkung
-    padding: 20,                  // Padding 20px di semua sisi
-    marginTop: 20,                // Jarak atas 20px dari section sebelumnya
+    backgroundColor: '#1A0000',
+    padding: 20,
+    borderRadius: 12,
+    borderLeftWidth: 4,
+    borderLeftColor: '#FF4F4F',
+    shadowColor: '#FF0000',
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    elevation: 4,
+    marginTop: 20,
   },
-  
-  /**
-   * Style untuk judul informasi
-   */
+
   infoTitle: {
-    fontSize: 16,                 // Ukuran font 16px
-    fontWeight: 'bold',           // Teks tebal
-    color: '#4ecdc4',             // Warna cyan (brand color)
-    marginBottom: 10,              // Jarak bawah 10px
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#FF6B6B',
+    marginBottom: 8,
   },
-  
-  /**
-   * Style untuk teks informasi
-   */
+
   infoText: {
-    fontSize: 14,                 // Ukuran font 14px
-    color: '#999',                // Warna abu-abu terang
-    lineHeight: 22,               // Tinggi baris 22px untuk spacing yang nyaman
+    fontSize: 14,
+    color: '#E0BABA',
+    lineHeight: 20,
   },
 });
-

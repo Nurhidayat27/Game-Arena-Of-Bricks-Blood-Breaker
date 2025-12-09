@@ -93,6 +93,11 @@ const MAPPING = {
   
   // Icon info circle untuk informasi
   'info.circle.fill': 'info',
+
+  // ⭐ Tambahan untuk PROFILE
+  'person.fill': 'person',
+  'person.circle': 'account-circle',
+  'person.circle.fill': 'account-circle',
 } as IconMapping;
 
 /**

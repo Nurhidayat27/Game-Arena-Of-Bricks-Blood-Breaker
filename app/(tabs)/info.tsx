@@ -124,7 +124,7 @@ export default function InfoScreen() {
           {/* Container untuk icon game di tengah */}
           <View style={styles.iconContainer}>
             {/* Icon game controller dengan ukuran besar (80px) */}
-            <MaterialIcons name="videogame-asset" size={80} color="#4ecdc4" />
+            <MaterialIcons name="videogame-asset" size={80} color="rgba(255,40,40,0.8)" />
           </View>
           
           {/* Judul game dengan ukuran besar dan bold */}
@@ -149,20 +149,20 @@ export default function InfoScreen() {
             {/* Row untuk nama developer */}
             <View style={styles.infoRow}>
               {/* Icon person untuk nama */}
-              <MaterialIcons name="person" size={24} color="#4ecdc4" />
+              <MaterialIcons name="person" size={24} color="#ffbd09ff" />
               {/* Container untuk konten informasi */}
               <View style={styles.infoContent}>
                 {/* Label untuk nama */}
                 <Text style={styles.infoLabel}>Nama</Text>
                 {/* Value nama developer */}
-                <Text style={styles.infoValue}>Edi Suherlan</Text>
+                <Text style={styles.infoValue}>Nurhidayat</Text>
               </View>
             </View>
 
             {/* Row untuk email developer */}
             <View style={styles.infoRow}>
               {/* Icon email */}
-              <MaterialIcons name="email" size={24} color="#4ecdc4" />
+              <MaterialIcons name="email" size={24} color="#ffbd09ff" />
               {/* Container untuk konten informasi */}
               <View style={styles.infoContent}>
                 {/* Label untuk email */}
@@ -171,7 +171,7 @@ export default function InfoScreen() {
                 <TouchableOpacity onPress={handleEmailPress}>
                   {/* Teks email dengan style link (warna cyan dan underline) */}
                   <Text style={[styles.infoValue, styles.linkText]}>
-                    edisuherlan@gmail.com
+                    yayatnurhidayat462@gmail.com
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -180,7 +180,7 @@ export default function InfoScreen() {
             {/* Row untuk GitHub developer */}
             <View style={styles.infoRow}>
               {/* Icon code untuk GitHub */}
-              <MaterialIcons name="code" size={24} color="#4ecdc4" />
+              <MaterialIcons name="code" size={24} color="#ffbd09ff" />
               {/* Container untuk konten informasi */}
               <View style={styles.infoContent}>
                 {/* Label untuk GitHub */}
@@ -189,7 +189,7 @@ export default function InfoScreen() {
                 <TouchableOpacity onPress={handleGithubPress}>
                   {/* Teks GitHub dengan style link (warna cyan dan underline) */}
                   <Text style={[styles.infoValue, styles.linkText]}>
-                    github.com/edisuherlan
+                    https://github.com/Nurhidayat27
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -219,26 +219,26 @@ export default function InfoScreen() {
               {/* Fitur 1: Leaderboard */}
               <View style={styles.featureItem}>
                 {/* Icon check circle untuk menandakan fitur tersedia */}
-                <MaterialIcons name="check-circle" size={20} color="#4ecdc4" />
+                <MaterialIcons name="check-circle" size={20} color="#ffbd09ff" />
                 {/* Teks deskripsi fitur */}
                 <Text style={styles.featureText}>Leaderboard dengan database lokal</Text>
               </View>
               
               {/* Fitur 2: Pengaturan kesulitan */}
               <View style={styles.featureItem}>
-                <MaterialIcons name="check-circle" size={20} color="#4ecdc4" />
+                <MaterialIcons name="check-circle" size={20} color="#ffbd09ff" />
                 <Text style={styles.featureText}>Pengaturan tingkat kesulitan</Text>
               </View>
               
               {/* Fitur 3: Riwayat permainan */}
               <View style={styles.featureItem}>
-                <MaterialIcons name="check-circle" size={20} color="#4ecdc4" />
+                <MaterialIcons name="check-circle" size={20} color="#ffbd09ff" />
                 <Text style={styles.featureText}>Riwayat permainan pemain</Text>
               </View>
               
               {/* Fitur 4: Ganti nama pemain */}
               <View style={styles.featureItem}>
-                <MaterialIcons name="check-circle" size={20} color="#4ecdc4" />
+                <MaterialIcons name="check-circle" size={20} color="#ffbd09ff" />
                 <Text style={styles.featureText}>Ganti nama pemain</Text>
               </View>
             </View>
@@ -251,7 +251,7 @@ export default function InfoScreen() {
         {/* Footer dengan copyright dan credit */}
         <View style={styles.footer}>
           {/* Copyright text */}
-          <Text style={styles.footerText}>© 2025 Edi Suherlan</Text>
+          <Text style={styles.footerText}>© 2025 Nurhidayat</Text>
           {/* Credit text dengan emoji heart */}
           <Text style={styles.footerText}>Made with ❤️ using React Native & Expo</Text>
         </View>
@@ -273,233 +273,174 @@ export default function InfoScreen() {
  */
 const styles = StyleSheet.create({
   // ============================================
-  // STYLE UNTUK CONTAINER UTAMA
+  // CONTAINER UTAMA – ARENA DARK FANTASY
   // ============================================
-  /**
-   * Style untuk container utama halaman
-   * Container ini membungkus semua konten halaman
-   */
   container: {
-    flex: 1,                      // Mengisi seluruh ruang yang tersedia
-    backgroundColor: '#1a1a2e',  // Background warna biru tua gelap (sama dengan halaman game)
+    flex: 1,
+    backgroundColor: '#0A0A0A', // Hitam pekat
   },
-  
+
   // ============================================
-  // STYLE UNTUK HEADER
+  // HEADER
   // ============================================
-  /**
-   * Style untuk header halaman
-   * Header menampilkan judul "Tentang Game"
-   */
   header: {
-    paddingHorizontal: 20,        // Padding horizontal 20px
-    paddingVertical: 15,          // Padding vertikal 15px
-    borderBottomWidth: 1,         // Ketebalan border bawah 1px
-    borderBottomColor: '#333',    // Warna border abu-abu gelap
+    paddingHorizontal: 24,
+    paddingVertical: 18,
+    borderBottomWidth: 2,
+    borderBottomColor: '#2A0000',
+    backgroundColor: '#110000',
+    shadowColor: 'rgba(255,0,0,0.4)',
+    shadowOpacity: 0.6,
+    shadowRadius: 8,
   },
-  
-  /**
-   * Style untuk judul header
-   */
+
   title: {
-    fontSize: 24,                 // Ukuran font 24px (cukup besar untuk header)
-    fontWeight: 'bold',           // Teks tebal untuk emphasis
-    color: '#fff',                // Warna putih untuk kontras dengan background gelap
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#FF6B6B',
+    textShadowColor: 'rgba(255,40,40,0.8)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 8,
   },
-  
+
   // ============================================
-  // STYLE UNTUK SCROLLVIEW
+  // SCROLLVIEW
   // ============================================
-  /**
-   * Style untuk ScrollView container
-   */
   scrollView: {
-    flex: 1,                      // Mengisi ruang yang tersedia setelah header
+    flex: 1,
   },
-  
-  /**
-   * Style untuk konten di dalam ScrollView
-   * contentContainerStyle digunakan untuk styling konten yang di-scroll
-   */
+
   scrollContent: {
-    padding: 20,                  // Padding 20px di semua sisi untuk spacing
+    padding: 24,
   },
-  
+
   // ============================================
-  // STYLE UNTUK SECTION
+  // SECTION
   // ============================================
-  /**
-   * Style untuk setiap section dalam halaman
-   * Section adalah container untuk grup konten terkait
-   */
   section: {
-    marginBottom: 30,             // Jarak bawah 30px untuk spacing antar section
+    marginBottom: 35,
   },
-  
-  /**
-   * Style untuk container icon game
-   * Container ini menampilkan icon game di tengah
-   */
+
   iconContainer: {
-    alignItems: 'center',         // Tengahkan icon secara horizontal
-    marginBottom: 20,             // Jarak bawah 20px
+    alignItems: 'center',
+    marginBottom: 20,
   },
-  
-  /**
-   * Style untuk judul game
-   */
+
   gameTitle: {
-    fontSize: 32,                 // Ukuran font besar (32px) untuk emphasis
-    fontWeight: 'bold',           // Teks tebal
-    color: '#fff',                // Warna putih
-    textAlign: 'center',          // Teks rata tengah
-    marginBottom: 5,              // Jarak bawah 5px
+    fontSize: 32,
+    fontWeight: '900',
+    color: '#FF4F4F',
+    textAlign: 'center',
+    marginBottom: 5,
+    textShadowColor: 'rgba(255,30,30,0.7)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 10,
   },
-  
-  /**
-   * Style untuk subtitle game
-   */
+
   gameSubtitle: {
-    fontSize: 16,                 // Ukuran font sedang (16px)
-    color: '#999',                // Warna abu-abu terang untuk kontras dengan judul
-    textAlign: 'center',          // Teks rata tengah
-    marginBottom: 20,             // Jarak bawah 20px
+    fontSize: 16,
+    color: '#C08A8A',
+    textAlign: 'center',
+    marginBottom: 20,
   },
-  
-  /**
-   * Style untuk divider (garis pemisah)
-   */
+
   divider: {
-    height: 2,                    // Tinggi divider 2px
-    backgroundColor: '#333',      // Warna abu-abu gelap
-    marginVertical: 20,           // Margin vertikal 20px (atas dan bawah)
+    height: 1,
+    backgroundColor: '#2A0000',
+    marginVertical: 25,
   },
-  
-  /**
-   * Style untuk judul section (Developer, Tentang Aplikasi)
-   */
+
   sectionTitle: {
-    fontSize: 20,                 // Ukuran font 20px
-    fontWeight: 'bold',           // Teks tebal
-    color: '#fff',                // Warna putih
-    marginBottom: 15,             // Jarak bawah 15px
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#FF6B6B',
+    marginBottom: 15,
+    textShadowColor: 'rgba(255,30,30,0.5)',
+    textShadowRadius: 6,
   },
-  
+
   // ============================================
-  // STYLE UNTUK INFO CARD
+  // INFO CARD (DEVELOPER / APP)
   // ============================================
-  /**
-   * Style untuk card informasi (developer info, app info)
-   * Card memberikan background yang berbeda untuk memisahkan konten
-   */
   infoCard: {
-    backgroundColor: '#2a2a3e',   // Background biru tua lebih terang dari background utama
-    borderRadius: 12,             // Border radius 12px untuk sudut melengkung
-    padding: 20,                  // Padding 20px di semua sisi
+    backgroundColor: '#180000',
+    borderRadius: 12,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: '#320000',
+    shadowColor: 'rgba(255,0,0,0.25)',
+    shadowOpacity: 0.5,
+    shadowRadius: 8,
+    elevation: 4,
   },
-  
-  /**
-   * Style untuk setiap row informasi (nama, email, GitHub)
-   */
+
   infoRow: {
-    flexDirection: 'row',         // Layout horizontal (icon dan konten sejajar)
-    alignItems: 'center',        // Align items di tengah secara vertikal
-    marginBottom: 20,            // Jarak bawah 20px antar row
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 20,
   },
-  
-  /**
-   * Style untuk container konten informasi (label dan value)
-   */
+
   infoContent: {
-    marginLeft: 15,              // Jarak kiri 15px dari icon
-    flex: 1,                     // Mengisi ruang yang tersedia
+    marginLeft: 15,
+    flex: 1,
   },
-  
-  /**
-   * Style untuk label informasi (Nama, Email, GitHub)
-   */
+
   infoLabel: {
-    fontSize: 12,                // Ukuran font kecil (12px) untuk label
-    color: '#999',               // Warna abu-abu terang
-    marginBottom: 5,             // Jarak bawah 5px
+    fontSize: 12,
+    color: '#B06666',
+    marginBottom: 5,
   },
-  
-  /**
-   * Style untuk value informasi (nilai sebenarnya)
-   */
+
   infoValue: {
-    fontSize: 16,                // Ukuran font 16px
-    color: '#fff',               // Warna putih
-    fontWeight: '500',           // Font weight medium (500)
+    fontSize: 16,
+    color: '#FFDADA',
+    fontWeight: '600',
   },
-  
-  /**
-   * Style khusus untuk teks link (email dan GitHub)
-   * Digabungkan dengan infoValue untuk memberikan style link
-   */
+
   linkText: {
-    color: '#4ecdc4',            // Warna cyan (brand color)
-    textDecorationLine: 'underline', // Garis bawah untuk menunjukkan bisa diklik
+    color: '#FF4F4F',
+    textDecorationLine: 'underline',
   },
-  
+
   // ============================================
-  // STYLE UNTUK DESKRIPSI APLIKASI
+  // DESKRIPSI APLIKASI
   // ============================================
-  /**
-   * Style untuk deskripsi aplikasi
-   */
   appDescription: {
-    fontSize: 14,                // Ukuran font 14px (ukuran standar untuk paragraf)
-    color: '#ccc',               // Warna abu-abu terang untuk readability
-    lineHeight: 22,              // Tinggi baris 22px untuk spacing yang nyaman
-    marginBottom: 20,            // Jarak bawah 20px
+    fontSize: 14,
+    color: '#E8C7C7',
+    lineHeight: 22,
+    marginBottom: 20,
   },
-  
-  /**
-   * Style untuk container list fitur
-   */
+
   featureList: {
-    marginTop: 10,                // Jarak atas 10px dari deskripsi
+    marginTop: 10,
   },
-  
-  /**
-   * Style untuk setiap item fitur
-   */
+
   featureItem: {
-    flexDirection: 'row',         // Layout horizontal (icon dan teks sejajar)
-    alignItems: 'center',        // Align items di tengah secara vertikal
-    marginBottom: 12,             // Jarak bawah 12px antar item
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
   },
-  
-  /**
-   * Style untuk teks fitur
-   */
+
   featureText: {
-    fontSize: 14,                // Ukuran font 14px
-    color: '#ccc',               // Warna abu-abu terang
-    marginLeft: 10,              // Jarak kiri 10px dari icon
-    flex: 1,                     // Mengisi ruang yang tersedia
+    fontSize: 14,
+    color: '#E8C7C7',
+    marginLeft: 10,
+    flex: 1,
   },
-  
+
   // ============================================
-  // STYLE UNTUK FOOTER
+  // FOOTER
   // ============================================
-  /**
-   * Style untuk footer halaman
-   */
   footer: {
-    alignItems: 'center',        // Tengahkan konten secara horizontal
-    marginTop: 20,               // Jarak atas 20px dari section terakhir
-    marginBottom: 40,            // Jarak bawah 40px untuk spacing di akhir scroll
+    alignItems: 'center',
+    marginTop: 30,
+    marginBottom: 40,
   },
-  
-  /**
-   * Style untuk teks footer
-   */
+
   footerText: {
-    fontSize: 12,                // Ukuran font kecil (12px) untuk footer
-    color: '#666',               // Warna abu-abu gelap (subtle)
-    marginBottom: 5,             // Jarak bawah 5px antar baris
+    fontSize: 12,
+    color: '#A65A5A',
+    marginBottom: 5,
   },
 });
-

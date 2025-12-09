@@ -264,196 +264,269 @@ export default function LeaderboardScreen() {
 }
 
 const styles = StyleSheet.create({
+  // 🔥 LATAR BELAKANG ARENA
   container: {
     flex: 1,
-    backgroundColor: '#1a1a2e',
+    backgroundColor: '#0A0A0A', // Hitam pekat neraka
   },
+
+  // --- HEADER ---
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-    borderBottomWidth: 1,
-    borderBottomColor: '#333',
+    paddingHorizontal: 24,
+    paddingVertical: 18,
+    borderBottomWidth: 2,
+    borderBottomColor: '#2A0000', // Garis darah gelap
+    backgroundColor: '#110000',
+    shadowColor: 'rgba(255,0,0,0.3)',
+    shadowOpacity: 0.6,
+    shadowRadius: 8,
   },
+
   backButton: {
     marginRight: 15,
   },
+
   backButtonText: {
-    color: '#4ecdc4',
+    color: '#FF4F4F', // Lava merah terang
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '700',
   },
+
   title: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontWeight: '800',
+    color: '#FF6B6B',
+    textShadowColor: 'rgba(255,30,30,0.8)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 8,
   },
+
+  // --- LOADING / EMPTY ---
   centerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   loadingText: {
-    color: '#fff',
+    color: '#BB6666',
     fontSize: 16,
   },
+
   emptyText: {
-    color: '#fff',
+    color: '#FF9E9E',
     fontSize: 18,
     fontWeight: 'bold',
-    marginBottom: 10,
+    marginBottom: 8,
   },
+
   emptySubtext: {
-    color: '#999',
+    color: '#B66666',
     fontSize: 14,
   },
+
+  // --- SCROLL CONTENT ---
   scrollView: {
     flex: 1,
   },
+
   scrollContent: {
-    padding: 20,
+    padding: 24,
   },
+
   section: {
     marginBottom: 30,
   },
+
   sectionTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontWeight: '700',
+    color: '#FF6B6B',
     marginBottom: 15,
+    textShadowColor: 'rgba(255,30,30,0.4)',
+    textShadowRadius: 6,
   },
+
   sectionSubtitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#4ecdc4',
+    fontWeight: '700',
+    color: '#FF4F4F',
     marginTop: 20,
     marginBottom: 10,
   },
+
+  // --- PLAYER CARD ---
   playerCard: {
     flexDirection: 'row',
-    backgroundColor: '#2a2a3e',
-    borderRadius: 10,
-    padding: 15,
-    marginBottom: 10,
+    backgroundColor: '#1A0000', // Merah gelap iblis
+    borderRadius: 12,
+    padding: 18,
+    marginBottom: 12,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#320000',
+    shadowColor: '#ffbd09ff',
+    shadowOpacity: 0.5,
+    shadowRadius: 8,
+    elevation: 4,
   },
+
   selectedCard: {
-    backgroundColor: '#3a3a4e',
+    backgroundColor: '#330000',
     borderWidth: 2,
-    borderColor: '#4ecdc4',
+    borderColor: '#ffbd09ff',
+    shadowColor: '#FF3B3B',
+    shadowOpacity: 0.9,
+    shadowRadius: 12,
+    elevation: 6,
   },
+
   rankContainer: {
     width: 40,
     alignItems: 'center',
   },
+
   rankText: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFD6D6',
   },
+
   playerInfo: {
     flex: 1,
     marginLeft: 15,
   },
+
   playerName: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontWeight: '700',
+    color: '#FFECEC',
     marginBottom: 5,
   },
+
   playerStats: {
     fontSize: 12,
-    color: '#999',
+    color: '#C08A8A',
   },
+
   scoreContainer: {
     alignItems: 'flex-end',
   },
+
   scoreText: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#4ecdc4',
+    fontWeight: '900',
+    color: '#FF4F4F',
   },
-  statsCard: {
-    backgroundColor: '#2a2a3e',
-    borderRadius: 10,
-    padding: 20,
-    marginBottom: 20,
-  },
-  statRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#333',
-  },
-  statLabel: {
-    fontSize: 14,
-    color: '#999',
-  },
-  statValue: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#4ecdc4',
-  },
-  sessionCard: {
-    backgroundColor: '#2a2a3e',
-    borderRadius: 10,
-    padding: 15,
-    marginBottom: 10,
-  },
-  sessionInfo: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 5,
-  },
-  sessionScore: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#fff',
-  },
-  sessionLevel: {
-    fontSize: 14,
-    color: '#4ecdc4',
-  },
-  sessionDate: {
-    fontSize: 12,
-    color: '#999',
-  },
+
+  // --- PLAYER DETAILS ---
   playerHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 15,
   },
+
   editButton: {
-    backgroundColor: '#95a5a6',
+    backgroundColor: '#260000',
     paddingHorizontal: 15,
     paddingVertical: 8,
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#FF3B3B44',
   },
+
   editButtonText: {
-    color: '#fff',
+    color: '#FFDADA',
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: '700',
   },
+
+  statsCard: {
+    backgroundColor: '#1A0000',
+    borderRadius: 12,
+    padding: 20,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#320000',
+  },
+
+  statRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#2A0000',
+  },
+
+  statLabel: {
+    fontSize: 14,
+    color: '#C08A8A',
+  },
+
+  statValue: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#FF6B6B',
+  },
+
+  // --- SESSION CARDS ---
+  sessionCard: {
+    backgroundColor: '#180000',
+    borderRadius: 12,
+    padding: 15,
+    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: '#320000',
+  },
+
+  sessionInfo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 5,
+  },
+
+  sessionScore: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FFD0D0',
+  },
+
+  sessionLevel: {
+    fontSize: 14,
+    color: '#FF6B6B',
+  },
+
+  sessionDate: {
+    fontSize: 12,
+    color: '#B06666',
+  },
+
+  // --- MODAL ---
   modalOverlay: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    backgroundColor: 'rgba(0,0,0,0.85)',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 100,
   },
+
   modalContent: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 20,
+    backgroundColor: '#FFDADA', // Soft pink darah
+    borderRadius: 12,
+    padding: 25,
     minWidth: 300,
     maxWidth: '90%',
+    borderWidth: 2,
+    borderColor: '#FF3B3B',
+    shadowColor: '#FF0000',
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
   },
 });
-
